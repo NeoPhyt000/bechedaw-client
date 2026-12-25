@@ -1,31 +1,56 @@
-import Link from "next/link";
+import { PlusIcon } from "lucide-react";
+import { LinkButton } from "@/components/shared/LinkButton";
 import { Logo } from "@/components/shared/Logo";
+import { MobileMenu } from "@/components/shared/MobileMenu";
+import { NavLinks } from "@/components/shared/NavLinks";
+import { SearchBar } from "@/components/shared/SearchBar";
 import { UserMenu } from "@/components/shared/UserMenu";
-import { buttonVariants } from "@/components/ui/button";
 import { getUser } from "@/lib/session";
 
-// Search and the other links are added together with their pages.
 export async function Navbar() {
   const user = await getUser();
 
   return (
-    <header className="border-b bg-card">
-      <nav className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4">
-        <Logo />
-
-        {user ? (
-          <UserMenu user={user} />
-        ) : (
-          <div className="flex gap-2">
-            <Link href="/login" className={buttonVariants({ variant: "ghost", size: "lg" })}>
-              Log in
-            </Link>
-            <Link href="/register" className={buttonVariants({ size: "lg" })}>
-              Register
-            </Link>
+    <header className="sticky top-0 z-40 border-b bg-card">
+      <div className="mx-auto w-full max-w-6xl px-4">
+        <div className="flex h-16 items-center gap-2 md:gap-8">
+          <div className="md:hidden">
+            <MobileMenu isLoggedIn={Boolean(user)} />
           </div>
-        )}
-      </nav>
+          <Logo />
+
+          <div className="hidden max-w-xl flex-1 md:block">
+            <SearchBar />
+          </div>
+
+          <div className="ml-auto flex items-center gap-2">
+            {!user && (
+              <div className="hidden gap-2 md:flex">
+                <LinkButton href="/login" variant="ghost">
+                  Log in
+                </LinkButton>
+                <LinkButton href="/register" variant="outline">
+                  Register
+                </LinkButton>
+              </div>
+            )}
+            {user?.role !== "admin" && (
+              <LinkButton href={user ? "/dashboard" : "/register"} variant="accent">
+                <PlusIcon /> Sell
+              </LinkButton>
+            )}
+            {user && <UserMenu user={user} />}
+          </div>
+        </div>
+
+        {/* Phones show the search bar on its own row. */}
+        <div className="pb-3 md:hidden">
+          <SearchBar />
+        </div>
+        <nav aria-label="Main" className="hidden md:block">
+          <NavLinks />
+        </nav>
+      </div>
     </header>
   );
 }

@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { buttonVariants } from "@/components/ui/button";
+import { LinkButton } from "@/components/shared/LinkButton";
 
 type Props = { title: string; text: string };
 
@@ -9,9 +8,9 @@ export function MessagePage({ title, text }: Props) {
     <main className="flex flex-1 flex-col items-center justify-center gap-4 px-4 py-16 text-center">
       <h1 className="text-3xl font-bold">{title}</h1>
       <p className="max-w-md text-muted-foreground">{text}</p>
-      <Link href="/" className={buttonVariants({ size: "lg" })}>
+      <LinkButton href="/">
         Back to homepage
-      </Link>
+      </LinkButton>
     </main>
   );
 }
