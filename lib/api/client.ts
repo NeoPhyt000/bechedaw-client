@@ -1,0 +1,20 @@
+// Gets a short-lived JWT for the logged-in user.
+async function getToken() {
+  const response = await fetch("/api/auth/token");
+  if (!response.ok) throw new Error("Please log in first.");
+
+  const data = await response.json();
+  return data.token as string;
+}
+
+// Calls a protected API from the browser. Example: await apiFetch("/users/me")
+export async function apiFetch(path: string, options: RequestInit = {}) {
+  const headers = new Headers(options.headers);
+  headers.set("Authorization", `Bearer ${await getToken()}`);
+
+  const response = await fetch(`/api/v1${path}`, { ...options, headers });
+  const result = await response.json();
+
+  if (!response.ok) throw new Error(result.message ?? "Something went wrong.");
+  return result.data;
+}
