@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Logo } from "@/components/shared/Logo";
 import { UserMenu } from "@/components/shared/UserMenu";
 import { buttonVariants } from "@/components/ui/button";
 import { getUser } from "@/lib/session";
@@ -10,9 +11,7 @@ export async function Navbar() {
   return (
     <header className="border-b bg-card">
       <nav className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4">
-        <Link href="/" className="text-xl font-bold tracking-tight text-primary">
-          Bechedaw<span className="text-foreground">.com</span>
-        </Link>
+        <Logo />
 
         {user ? (
           <UserMenu user={user} />

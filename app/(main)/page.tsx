@@ -2,7 +2,7 @@
 export default function HomePage() {
   return (
     <main className="flex flex-1 flex-col items-center justify-center gap-3 px-4 text-center">
-      <h1 className="text-4xl font-bold">Bechedaw.com</h1>
+      <h1 className="text-4xl font-bold">Bechedaw</h1>
       <p className="text-muted-foreground">Buy and sell pre-owned goods in your community.</p>
     </main>
   );
