@@ -1,5 +1,6 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { cache } from "react";
 import type { Role, SessionUser } from "./types";
 
 const apiUrl = process.env.API_URL ?? "http://localhost:5000";
@@ -7,7 +8,8 @@ const apiUrl = process.env.API_URL ?? "http://localhost:5000";
 // Use these functions only in server components (pages and layouts).
 
 // Returns the logged-in user, or null for a visitor.
-export async function getUser(): Promise<SessionUser | null> {
+// cache() means one page load asks the server only once, even if many components need the user.
+export const getUser = cache(async (): Promise<SessionUser | null> => {
   const cookie = (await headers()).get("cookie");
   if (!cookie) return null;
 
@@ -19,7 +21,7 @@ export async function getUser(): Promise<SessionUser | null> {
 
   const session = await response.json();
   return session?.user ?? null;
-}
+});
 
 // Sends visitors to login, and users with another role to the unauthorized page.
 export async function requireRole(role: Role): Promise<SessionUser> {

@@ -1,9 +1,42 @@
-// Temporary home page. The real design comes later.
-export default function HomePage() {
+import { Suspense } from "react";
+import { FeaturedListings } from "@/components/home/FeaturedListings";
+import { Hero } from "@/components/home/Hero";
+import { HowItWorks } from "@/components/home/HowItWorks";
+import { PopularCategories, PopularCategoriesSkeleton } from "@/components/home/PopularCategories";
+import { Section } from "@/components/home/Section";
+import { SellBanner } from "@/components/home/SellBanner";
+import { WhyChoose } from "@/components/home/WhyChoose";
+import { ListingGridSkeleton } from "@/components/listings/ListingGrid";
+import { getUser } from "@/lib/session";
+
+// Customer testimonials are added here once buyers can leave reviews.
+export default async function HomePage() {
+  const user = await getUser();
+  const sellLink = user ? "/dashboard" : "/register";
+
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-3 px-4 py-24 text-center">
-      <h1 className="text-4xl font-bold">Bechedaw</h1>
-      <p className="text-muted-foreground">Buy and sell pre-owned goods in your community.</p>
+    <main>
+      <Hero sellLink={sellLink} />
+
+      <Section title="Popular categories" link={{ href: "/categories", label: "All categories" }}>
+        <Suspense fallback={<PopularCategoriesSkeleton />}>
+          <PopularCategories />
+        </Suspense>
+      </Section>
+
+      <Section title="Featured listings" link={{ href: "/listings", label: "Browse all" }}>
+        <Suspense fallback={<ListingGridSkeleton />}>
+          <FeaturedListings />
+        </Suspense>
+      </Section>
+
+      <WhyChoose />
+
+      <Section title="How Bechedaw.com works">
+        <HowItWorks />
+      </Section>
+
+      <SellBanner sellLink={sellLink} />
     </main>
   );
 }

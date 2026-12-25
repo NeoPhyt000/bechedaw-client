@@ -12,6 +12,13 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // Images may only come from these websites.
+  images: {
+    remotePatterns: [
+      { protocol: "https", hostname: "i.ibb.co" },
+      { protocol: "https", hostname: "images.unsplash.com" },
+    ],
+  },
   // Sends every /api request to the Express server.
   // The browser sees one website, so login cookies work without CORS problems.
   async rewrites() {
