@@ -11,3 +11,13 @@ export const conditionLabels: Record<Condition, string> = {
   used: "Used",
   refurbished: "Refurbished",
 };
+
+// Example: "26 Dec 2026"
+export function formatDate(date: string) {
+  return new Date(date).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "Asia/Dhaka",
+  });
+}
