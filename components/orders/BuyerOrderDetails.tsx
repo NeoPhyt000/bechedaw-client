@@ -1,16 +1,13 @@
 import { notFound } from "next/navigation";
-import { OrderSummary } from "@/components/checkout/OrderSummary";
 import { ActionButton } from "@/components/dashboard/ActionButton";
 import { PageTitle } from "@/components/dashboard/PageTitle";
-import { SellerCard } from "@/components/listings/SellerCard";
-import { OrderTimeline } from "@/components/orders/OrderTimeline";
+import { OrderInfo } from "@/components/orders/OrderInfo";
+import { RefundDialog } from "@/components/orders/RefundDialog";
 import { OrderReview } from "@/components/reviews/OrderReview";
+import { InfoBox } from "@/components/shared/InfoBox";
 import { LinkButton } from "@/components/shared/LinkButton";
-import { StatusBadge } from "@/components/shared/StatusBadge";
 import { serverFetch } from "@/lib/api/server";
 import type { Order } from "@/lib/types";
-
-const boxStyle = "rounded-xl border bg-card p-5 sm:p-6";
 
 // The full order page. Buyers and sellers use the same one.
 export async function BuyerOrderDetails({ id }: { id: string }) {
@@ -45,58 +42,17 @@ export async function BuyerOrderDetails({ id }: { id: string }) {
             />
           )}
           {order.status === "delivered" && !order.review && <LinkButton href="#review">Leave a Review</LinkButton>}
+          {order.paymentStatus === "paid" && !order.refundRequest && <RefundDialog orderId={order._id} />}
         </div>
       </PageTitle>
 
-      <div className="grid items-start gap-6 xl:grid-cols-2">
-        <div className="space-y-6">
-          {order.listing && (
-            <OrderSummary title={order.listing.title} image={order.listing.images[0]} amount={order.amount} />
-          )}
-
-          <section className={boxStyle}>
-            <h2 className="mb-4 text-lg font-semibold">Payment</h2>
-            <StatusBadge status={order.paymentStatus} />
-            {order.payment && (
-              <p className="mt-3 text-sm wrap-anywhere text-muted-foreground">
-                Paid with Stripe. Transaction ID: {order.payment.transactionId}
-              </p>
-            )}
-          </section>
-
-          <section className={boxStyle}>
-            <h2 className="mb-4 text-lg font-semibold">Delivery address</h2>
-            <address className="text-sm leading-relaxed wrap-anywhere not-italic">
-              {order.shippingAddress.name}
-              <br />
-              {order.shippingAddress.phone}
-              <br />
-              {order.shippingAddress.address}
-            </address>
-          </section>
-        </div>
-
-        <div className="space-y-6">
-          <section className={boxStyle}>
-            <h2 className="mb-5 text-lg font-semibold">Order timeline</h2>
-            <OrderTimeline order={order} />
-          </section>
-
-          {order.status === "delivered" && (
-            <section id="review" className={`scroll-mt-20 ${boxStyle}`}>
-              <h2 className="mb-4 text-lg font-semibold">Your review</h2>
-              <OrderReview order={order} />
-            </section>
-          )}
-
-          {order.seller && (
-            <section className={boxStyle}>
-              <h2 className="mb-4 text-lg font-semibold">Seller</h2>
-              <SellerCard seller={order.seller} />
-            </section>
-          )}
-        </div>
-      </div>
+      <OrderInfo order={order}>
+        {order.status === "delivered" && (
+          <InfoBox title="Your review" id="review">
+            <OrderReview order={order} />
+          </InfoBox>
+        )}
+      </OrderInfo>
     </>
   );
 }

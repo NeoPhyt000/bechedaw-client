@@ -40,6 +40,9 @@ export function SalesTable({ orders }: { orders: Order[] }) {
               </TableCell>
               <TableCell>
                 <StatusBadge status={order.status} />
+                {order.refundRequest?.status === "pending" && (
+                  <p className="mt-1 text-xs font-medium text-destructive">Refund requested</p>
+                )}
               </TableCell>
               <TableCell>{formatDate(order.createdAt)}</TableCell>
               <TableCell className="pr-4 text-right">

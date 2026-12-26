@@ -96,6 +96,7 @@ export type Order = {
   buyer?: { _id: string; name: string; profileImage?: string | null };
   seller?: Listing["seller"];
   payment?: { transactionId: string; method: string; status: "paid" | "refunded" };
+  refundRequest?: { reason: string; status: "pending" | "approved" | "declined"; createdAt: string };
   review?: { rating: number; comment: string; isRemoved: boolean; createdAt: string };
 };
 
@@ -121,3 +122,24 @@ export type SellerRating = { average: number; total: number; items: Review[] };
 export type Account = Omit<Profile, "businessDescription"> & { _id: string; isBanned: boolean; createdAt: string };
 export type AccountPage = { items: Account[]; pagination: ListingPage["pagination"] };
 export type AccountDetails = { user: Account; orders: Order[]; listings: Listing[]; sales: Order[] };
+
+export type OrderPage = { items: Order[]; pagination: ListingPage["pagination"] };
+
+// One payment, as the admin sees it.
+export type Payment = {
+  _id: string;
+  orderId: string;
+  transactionId: string;
+  amount: number;
+  method: string;
+  status: "pending" | "paid" | "failed" | "refunded";
+  createdAt: string;
+  buyer?: { name: string };
+  seller?: { name: string };
+};
+
+export type PaymentPage = {
+  items: Payment[];
+  totals: { revenue: number; refunded: number };
+  pagination: ListingPage["pagination"];
+};
