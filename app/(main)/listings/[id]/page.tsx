@@ -6,7 +6,8 @@ import { BuyBox } from "@/components/listings/BuyBox";
 import { ImageGallery } from "@/components/listings/ImageGallery";
 import { SellerCard } from "@/components/listings/SellerCard";
 import { ViewCounter } from "@/components/listings/ViewCounter";
-import { getListing } from "@/lib/api/public";
+import { SellerReviews } from "@/components/reviews/SellerReviews";
+import { getListing, getSellerReviews } from "@/lib/api/public";
 import { conditionLabels, formatDate, formatPrice } from "@/lib/format";
 import { getUser } from "@/lib/session";
 
@@ -21,6 +22,9 @@ export default async function ListingPage({ params }: Props) {
   const { id } = await params;
   const [listing, user] = await Promise.all([getListing(id), getUser()]);
   if (!listing) notFound();
+
+  // The page still works when the reviews cannot be loaded.
+  const rating = listing.seller ? await getSellerReviews(listing.seller._id).catch(() => null) : null;
 
   const details = [
     { label: "Condition", value: conditionLabels[listing.condition] },
@@ -52,7 +56,7 @@ export default async function ListingPage({ params }: Props) {
         </div>
 
         {/* On phones this comes right after the photos, before the description. */}
-        <div className="min-w-0 self-start rounded-xl border bg-card p-6 lg:row-span-2">
+        <div className="min-w-0 self-start rounded-xl border bg-card p-6 lg:row-span-3">
           <p className="text-3xl font-bold text-primary">{formatPrice(listing.price)}</p>
           <h1 className="mt-2 text-xl font-semibold wrap-anywhere">{listing.title}</h1>
           <p className="mt-2 flex items-center gap-1 text-sm text-muted-foreground">
@@ -73,7 +77,7 @@ export default async function ListingPage({ params }: Props) {
           {listing.seller && (
             <section className="mt-6 border-t pt-5">
               <h2 className="mb-3 text-sm font-semibold">Seller</h2>
-              <SellerCard seller={listing.seller} />
+              <SellerCard seller={listing.seller} rating={rating ?? undefined} />
             </section>
           )}
         </div>
@@ -82,6 +86,8 @@ export default async function ListingPage({ params }: Props) {
           <h2 className="text-lg font-semibold">Description</h2>
           <p className="mt-2 max-w-prose leading-relaxed wrap-anywhere whitespace-pre-line">{listing.description}</p>
         </section>
+
+        {rating && <SellerReviews rating={rating} />}
       </div>
     </main>
   );
