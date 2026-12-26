@@ -28,6 +28,7 @@ export function getDashboardLinks(user: SessionUser): DashboardLink[] {
       overview,
       { href: "/dashboard/admin/sellers", label: "Sellers" },
       { href: "/dashboard/admin/listings", label: "Listings" },
+      { href: "/dashboard/admin/reviews", label: "Reviews" },
       profile,
     ];
   }
@@ -35,6 +36,7 @@ export function getDashboardLinks(user: SessionUser): DashboardLink[] {
   return [
     overview,
     { href: "/dashboard/user/orders", label: "My Orders" },
+    { href: "/dashboard/user/reviews", label: "My Reviews" },
     { href: "/dashboard/user/become-seller", label: "Become a Seller" },
     profile,
   ];

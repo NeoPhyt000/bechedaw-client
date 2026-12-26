@@ -96,4 +96,23 @@ export type Order = {
   buyer?: { _id: string; name: string; profileImage?: string | null };
   seller?: Listing["seller"];
   payment?: { transactionId: string; method: string; status: "paid" | "refunded" };
+  review?: { rating: number; comment: string; isRemoved: boolean; createdAt: string };
 };
+
+type Person = { _id: string; name: string; businessName?: string | null; profileImage?: string | null };
+
+export type Review = {
+  _id: string;
+  orderId?: string; // only the buyer and the admin get this
+  rating: number;
+  comment: string;
+  createdAt: string;
+  listing?: { _id: string; title: string };
+  reviewer?: Person;
+  seller?: Person;
+};
+
+export type ReviewPage = { items: Review[]; pagination: ListingPage["pagination"] };
+
+// The average rating of a seller, with their newest reviews.
+export type SellerRating = { average: number; total: number; items: Review[] };

@@ -4,6 +4,7 @@ import { ActionButton } from "@/components/dashboard/ActionButton";
 import { PageTitle } from "@/components/dashboard/PageTitle";
 import { SellerCard } from "@/components/listings/SellerCard";
 import { OrderTimeline } from "@/components/orders/OrderTimeline";
+import { OrderReview } from "@/components/reviews/OrderReview";
 import { LinkButton } from "@/components/shared/LinkButton";
 import { StatusBadge } from "@/components/shared/StatusBadge";
 import { serverFetch } from "@/lib/api/server";
@@ -43,6 +44,7 @@ export async function BuyerOrderDetails({ id }: { id: string }) {
               variant="default"
             />
           )}
+          {order.status === "delivered" && !order.review && <LinkButton href="#review">Leave a Review</LinkButton>}
         </div>
       </PageTitle>
 
@@ -79,6 +81,13 @@ export async function BuyerOrderDetails({ id }: { id: string }) {
             <h2 className="mb-5 text-lg font-semibold">Order timeline</h2>
             <OrderTimeline order={order} />
           </section>
+
+          {order.status === "delivered" && (
+            <section id="review" className={`scroll-mt-20 ${boxStyle}`}>
+              <h2 className="mb-4 text-lg font-semibold">Your review</h2>
+              <OrderReview order={order} />
+            </section>
+          )}
 
           {order.seller && (
             <section className={boxStyle}>

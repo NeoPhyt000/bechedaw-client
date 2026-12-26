@@ -36,10 +36,15 @@ export function BuyerOrdersTable({ orders, basePath }: Props) {
                 <StatusBadge status={order.status} />
               </TableCell>
               <TableCell>{formatDate(order.createdAt)}</TableCell>
-              <TableCell className="pr-4 text-right">
-                <LinkButton href={`${basePath}/${order._id}`} variant="outline">
-                  View
-                </LinkButton>
+              <TableCell className="pr-4">
+                <div className="flex justify-end gap-2">
+                  {order.status === "delivered" && !order.review && (
+                    <LinkButton href={`${basePath}/${order._id}#review`}>Review</LinkButton>
+                  )}
+                  <LinkButton href={`${basePath}/${order._id}`} variant="outline">
+                    View
+                  </LinkButton>
+                </div>
               </TableCell>
             </TableRow>
           ))}

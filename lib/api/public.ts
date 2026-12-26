@@ -1,6 +1,6 @@
 import { cache } from "react";
 import type { ListingFilters } from "@/lib/listing-url";
-import type { Category, Listing, ListingPage } from "@/lib/types";
+import type { Category, Listing, ListingPage, Review, SellerRating } from "@/lib/types";
 
 const apiUrl = process.env.API_URL ?? "http://localhost:5000";
 
@@ -19,6 +19,14 @@ export function getCategories(): Promise<Category[]> {
 
 export function getFeaturedListings(): Promise<Listing[]> {
   return getPublicData("/listings/featured");
+}
+
+export function getTestimonials(): Promise<Review[]> {
+  return getPublicData("/reviews/testimonials");
+}
+
+export function getSellerReviews(sellerId: string): Promise<SellerRating> {
+  return getPublicData(`/reviews/seller/${sellerId}`);
 }
 
 export function searchListings(filters: ListingFilters): Promise<ListingPage> {
