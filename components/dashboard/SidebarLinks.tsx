@@ -11,9 +11,9 @@ export function SidebarLinks({ links, onNavigate }: Props) {
   return (
     <nav aria-label="Dashboard" className="flex flex-col gap-1">
       {links.map((link) => {
-        // An order page, like /orders/123, also belongs to its list.
-        const isOrderPage = /\/(orders|purchases)$/.test(link.href) && pathname.startsWith(`${link.href}/`);
-        const isActive = pathname === link.href || isOrderPage;
+        // A details page, like /orders/123, also belongs to its list.
+        const isDetailsPage = /\/(orders|purchases|users)$/.test(link.href) && pathname.startsWith(`${link.href}/`);
+        const isActive = pathname === link.href || isDetailsPage;
         return (
           <Link
             key={link.href}

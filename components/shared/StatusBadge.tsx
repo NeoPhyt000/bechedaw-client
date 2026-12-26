@@ -28,3 +28,7 @@ export function StatusBadge({ status, label }: Props) {
 export function ListingStatusBadge({ status }: Pick<Props, "status">) {
   return <StatusBadge status={status} label={status === "approved" ? "Active" : undefined} />;
 }
+
+export function AccountStatusBadge({ isBanned }: { isBanned: boolean }) {
+  return isBanned ? <StatusBadge status="rejected" label="Banned" /> : <StatusBadge status="approved" label="Active" />;
+}

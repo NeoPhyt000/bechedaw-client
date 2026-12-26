@@ -26,8 +26,10 @@ export function getDashboardLinks(user: SessionUser): DashboardLink[] {
   if (user.role === "admin") {
     return [
       overview,
+      { href: "/dashboard/admin/users", label: "Users" },
       { href: "/dashboard/admin/sellers", label: "Sellers" },
       { href: "/dashboard/admin/listings", label: "Listings" },
+      { href: "/dashboard/admin/categories", label: "Categories" },
       { href: "/dashboard/admin/reviews", label: "Reviews" },
       profile,
     ];

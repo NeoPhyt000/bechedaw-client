@@ -116,3 +116,8 @@ export type ReviewPage = { items: Review[]; pagination: ListingPage["pagination"
 
 // The average rating of a seller, with their newest reviews.
 export type SellerRating = { average: number; total: number; items: Review[] };
+
+// Any account, as the admin sees it.
+export type Account = Omit<Profile, "businessDescription"> & { _id: string; isBanned: boolean; createdAt: string };
+export type AccountPage = { items: Account[]; pagination: ListingPage["pagination"] };
+export type AccountDetails = { user: Account; orders: Order[]; listings: Listing[]; sales: Order[] };

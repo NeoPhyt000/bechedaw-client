@@ -1,5 +1,7 @@
 import { ActionButton } from "@/components/dashboard/ActionButton";
-import { StatusBadge } from "@/components/shared/StatusBadge";
+import { BanButton } from "@/components/dashboard/BanButton";
+import { LinkButton } from "@/components/shared/LinkButton";
+import { AccountStatusBadge, StatusBadge } from "@/components/shared/StatusBadge";
 import { UserCell } from "@/components/shared/UserCell";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatDate } from "@/lib/format";
@@ -27,12 +29,15 @@ export function SellersTable({ sellers }: { sellers: Seller[] }) {
               </TableCell>
               <TableCell className="max-w-48 truncate">{seller.businessName || "Not given"}</TableCell>
               <TableCell>
-                <StatusBadge status={seller.sellerStatus} />
+                {seller.isBanned ? <AccountStatusBadge isBanned /> : <StatusBadge status={seller.sellerStatus} />}
               </TableCell>
               <TableCell>{seller.totalListings}</TableCell>
               <TableCell>{formatDate(seller.createdAt)}</TableCell>
               <TableCell className="pr-4">
-                <div className="flex justify-end">
+                <div className="flex justify-end gap-2">
+                  <LinkButton href={`/dashboard/admin/users/${seller._id}`} variant="outline">
+                    View
+                  </LinkButton>
                   {seller.sellerStatus === "approved" ? (
                     <ActionButton
                       label="Suspend"
@@ -54,6 +59,7 @@ export function SellersTable({ sellers }: { sellers: Seller[] }) {
                       successText="Seller approved"
                     />
                   )}
+                  <BanButton user={seller} />
                 </div>
               </TableCell>
             </TableRow>
