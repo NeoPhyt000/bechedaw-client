@@ -30,3 +30,10 @@ export async function requireRole(role: Role): Promise<SessionUser> {
   if (user.role !== role) redirect("/unauthorized");
   return user;
 }
+
+// For seller pages that need admin approval. Other sellers see their status on the seller dashboard.
+export async function requireApprovedSeller(): Promise<SessionUser> {
+  const user = await requireRole("seller");
+  if (user.sellerStatus !== "approved") redirect("/dashboard/seller");
+  return user;
+}
