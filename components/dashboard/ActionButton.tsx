@@ -10,7 +10,7 @@ import { apiFetch } from "@/lib/api/client";
 type Props = {
   label: string;
   path: string; // API address, for example "/listings/admin/123"
-  method: "PATCH" | "DELETE";
+  method: "POST" | "PATCH" | "DELETE";
   body?: Record<string, unknown>;
   successText: string;
   variant?: "default" | "outline";
