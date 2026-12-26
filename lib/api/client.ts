@@ -7,6 +7,18 @@ async function getToken() {
   return data.token as string;
 }
 
+// Uploads a profile photo and returns its link. It needs no login, because the register form uses it too.
+export async function uploadProfileImage(file: File) {
+  const formData = new FormData();
+  formData.append("image", file);
+
+  const response = await fetch("/api/v1/uploads/profile-image", { method: "POST", body: formData });
+  const result = await response.json();
+
+  if (!response.ok) throw new Error(result.message ?? "Could not upload the photo.");
+  return result.data.url as string;
+}
+
 // Downloads a private file and returns a temporary link to show it.
 export async function fetchPrivateFile(path: string) {
   const response = await fetch(`/api/v1${path}`, { headers: { Authorization: `Bearer ${await getToken()}` } });

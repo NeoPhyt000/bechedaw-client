@@ -2,8 +2,10 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useState } from "react";
+import { useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
+import { ProfileImageField } from "@/components/shared/ProfileImageField";
 import { FormField } from "@/components/shared/FormField";
 import { Button } from "@/components/ui/button";
 import { authClient } from "@/lib/auth-client";
@@ -16,11 +18,13 @@ const accountTypes = [
 
 export function RegisterForm() {
   const router = useRouter();
-  const { register, handleSubmit, formState } = useForm<RegisterValues>({
+  const [isUploading, setIsUploading] = useState(false);
+  const { register, handleSubmit, setValue, control, formState } = useForm<RegisterValues>({
     resolver: zodResolver(registerSchema),
-    defaultValues: { accountType: "buy" },
+    defaultValues: { accountType: "buy", image: "" },
   });
   const { errors, isSubmitting } = formState;
+  const image = useWatch({ control, name: "image" });
 
   async function onSubmit(values: RegisterValues) {
     const { error } = await authClient.signUp.email(values);
@@ -57,14 +61,13 @@ export function RegisterForm() {
         error={errors.password?.message}
         {...register("password")}
       />
-      <FormField
-        label="Profile image link"
-        type="url"
-        placeholder="https://..."
+      <ProfileImageField
+        image={image}
+        onChange={(newImage) => setValue("image", newImage, { shouldValidate: true })}
+        onUploading={setIsUploading}
         error={errors.image?.message}
-        {...register("image")}
       />
-      <Button type="submit" className="h-10 w-full" disabled={isSubmitting}>
+      <Button type="submit" className="h-10 w-full" disabled={isSubmitting || isUploading}>
         {isSubmitting ? "Creating account..." : "Create account"}
       </Button>
     </form>

@@ -35,6 +35,18 @@ export type ListingPage = {
   pagination: { page: number; limit: number; total: number; totalPages: number };
 };
 
+// The logged-in person's own details, for the profile page.
+export type Profile = {
+  name: string;
+  email: string;
+  profileImage?: string | null;
+  phone?: string | null;
+  address?: string | null;
+  role: Role;
+  businessName?: string | null;
+  businessDescription?: string | null;
+};
+
 // A seller account, as the admin sees it.
 export type Seller = {
   _id: string;

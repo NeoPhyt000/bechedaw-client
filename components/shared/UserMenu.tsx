@@ -12,9 +12,11 @@ import {
 import { authClient } from "@/lib/auth-client";
 import type { SessionUser } from "@/lib/types";
 
-// More links (My Orders, Profile) are added when those pages exist.
+// My Orders is added when that page exists.
 export function UserMenu({ user }: { user: SessionUser }) {
   const router = useRouter();
+  const isApprovedSeller = user.role === "seller" && user.sellerStatus === "approved";
+  const canEditProfile = user.role !== "seller" || isApprovedSeller;
 
   async function handleLogout() {
     const { error } = await authClient.signOut();
@@ -40,8 +42,13 @@ export function UserMenu({ user }: { user: SessionUser }) {
           <p className="truncate text-muted-foreground">{user.email}</p>
         </div>
         <DropdownMenuItem onClick={() => router.push("/dashboard")}>Dashboard</DropdownMenuItem>
-        {user.role === "seller" && user.sellerStatus === "approved" && (
+        {isApprovedSeller && (
           <DropdownMenuItem onClick={() => router.push("/dashboard/seller/listings")}>My Listings</DropdownMenuItem>
+        )}
+        {canEditProfile && (
+          <DropdownMenuItem onClick={() => router.push(`/dashboard/${user.role}/profile`)}>
+            Profile Settings
+          </DropdownMenuItem>
         )}
         <DropdownMenuItem onClick={handleLogout}>Log out</DropdownMenuItem>
       </DropdownMenuContent>
