@@ -37,3 +37,11 @@ export async function requireApprovedSeller(): Promise<SessionUser> {
   if (user.sellerStatus !== "approved") redirect("/dashboard/seller");
   return user;
 }
+
+// Buyers and sellers can both buy. "path" is the page to come back to after login.
+export async function requireBuyer(path: string): Promise<SessionUser> {
+  const user = await getUser();
+  if (!user) redirect(`/login?next=${path}`);
+  if (user.role === "admin") redirect("/unauthorized");
+  return user;
+}

@@ -79,3 +79,17 @@ export type SessionUser = {
   role: Role;
   sellerStatus?: SellerStatus | null;
 };
+
+export type OrderStatus = "pending" | "confirmed" | "shipped" | "delivered" | "cancelled" | "refunded";
+export type OrderPaymentStatus = "unpaid" | "paid" | "failed" | "refunded";
+
+export type Order = {
+  _id: string;
+  listingId: string;
+  amount: number;
+  status: OrderStatus;
+  paymentStatus: OrderPaymentStatus;
+  shippingAddress: { name: string; phone: string; address: string };
+  createdAt: string;
+  listing?: { _id: string; title: string; images: string[] };
+};
