@@ -4,7 +4,7 @@ import { SocialIcons } from "@/components/shared/SocialIcons";
 import { navLinks } from "@/lib/nav-links";
 
 const importantLinks = [
-  { href: "/register", label: "Start selling" },
+  { href: "/become-a-seller", label: "Become a seller" },
   { href: "/dashboard", label: "My account" },
   { href: "/terms", label: "Terms" },
 ];
