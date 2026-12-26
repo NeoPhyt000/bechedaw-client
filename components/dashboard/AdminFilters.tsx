@@ -8,10 +8,11 @@ type Props = {
   placeholder: string;
   search?: string;
   selects: { name: string; label: string; value?: string; options: Option[] }[];
+  dates?: { name: string; label: string; value?: string }[];
 };
 
-// Search box and dropdowns above an admin table. The values go into the page URL.
-export function AdminFilters({ action, placeholder, search, selects }: Props) {
+// Search box, dropdowns and dates above an admin table. The values go into the page URL.
+export function AdminFilters({ action, placeholder, search, selects, dates = [] }: Props) {
   return (
     <Form action={action} className="mb-5 flex flex-wrap gap-3">
       <Input
@@ -37,6 +38,12 @@ export function AdminFilters({ action, placeholder, search, selects }: Props) {
             </option>
           ))}
         </select>
+      ))}
+      {dates.map((date) => (
+        <label key={date.name} className="flex items-center gap-2 text-sm text-muted-foreground">
+          {date.label}
+          <Input type="date" name={date.name} defaultValue={date.value} className="h-10 w-40 bg-card text-foreground" />
+        </label>
       ))}
       <Button type="submit" className="h-10 px-4">
         Apply

@@ -30,6 +30,8 @@ export function getDashboardLinks(user: SessionUser): DashboardLink[] {
       { href: "/dashboard/admin/sellers", label: "Sellers" },
       { href: "/dashboard/admin/listings", label: "Listings" },
       { href: "/dashboard/admin/categories", label: "Categories" },
+      { href: "/dashboard/admin/orders", label: "Orders" },
+      { href: "/dashboard/admin/transactions", label: "Transactions" },
       { href: "/dashboard/admin/reviews", label: "Reviews" },
       profile,
     ];
