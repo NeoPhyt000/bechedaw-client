@@ -28,6 +28,12 @@ export type Listing = {
   seller?: { _id: string; name: string; businessName?: string | null; profileImage?: string | null; createdAt: string };
 };
 
+// One page of search results.
+export type ListingPage = {
+  items: Listing[];
+  pagination: { page: number; limit: number; total: number; totalPages: number };
+};
+
 export type SessionUser = {
   id: string;
   name: string;

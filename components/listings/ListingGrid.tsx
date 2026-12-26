@@ -2,11 +2,19 @@ import { ListingCard } from "@/components/listings/ListingCard";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Listing } from "@/lib/types";
 
-const gridStyle = "grid gap-5 sm:grid-cols-2 lg:grid-cols-4";
+// The homepage has room for 4 cards in a row. The browse page has 3, because of its filters.
+const gridStyles = {
+  3: "grid gap-5 sm:grid-cols-2 xl:grid-cols-3",
+  4: "grid gap-5 sm:grid-cols-2 lg:grid-cols-4",
+};
 
-export function ListingGrid({ listings }: { listings: Listing[] }) {
+type Columns = keyof typeof gridStyles;
+
+type Props = { listings: Listing[]; columns?: Columns };
+
+export function ListingGrid({ listings, columns = 4 }: Props) {
   return (
-    <div className={gridStyle}>
+    <div className={gridStyles[columns]}>
       {listings.map((listing) => (
         <ListingCard key={listing._id} listing={listing} />
       ))}
@@ -15,9 +23,9 @@ export function ListingGrid({ listings }: { listings: Listing[] }) {
 }
 
 // Grey boxes with the same shape as the cards, shown while listings load.
-export function ListingGridSkeleton({ count = 4 }: { count?: number }) {
+export function ListingGridSkeleton({ count = 4, columns = 4 }: { count?: number; columns?: Columns }) {
   return (
-    <div className={gridStyle} role="status" aria-label="Loading listings">
+    <div className={gridStyles[columns]} role="status" aria-label="Loading listings">
       {Array.from({ length: count }, (_, index) => (
         <div key={index} className="overflow-hidden rounded-xl border bg-card">
           <Skeleton className="aspect-4/3 rounded-none" />

@@ -1,4 +1,5 @@
-import type { Category, Listing } from "@/lib/types";
+import type { ListingFilters } from "@/lib/listing-url";
+import type { Category, Listing, ListingPage } from "@/lib/types";
 
 const apiUrl = process.env.API_URL ?? "http://localhost:5000";
 
@@ -17,4 +18,8 @@ export function getCategories(): Promise<Category[]> {
 
 export function getFeaturedListings(): Promise<Listing[]> {
   return getPublicData("/listings/featured");
+}
+
+export function searchListings(filters: ListingFilters): Promise<ListingPage> {
+  return getPublicData(`/listings?${new URLSearchParams(filters)}`);
 }
