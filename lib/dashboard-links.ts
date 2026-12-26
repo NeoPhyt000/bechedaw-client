@@ -1,4 +1,4 @@
-import type { SessionUser } from "@/lib/types";
+import type { Role, SessionUser } from "@/lib/types";
 
 type DashboardLink = { href: string; label: string };
 
@@ -8,13 +8,17 @@ export function getDashboardLinks(user: SessionUser): DashboardLink[] {
   const profile = { href: `/dashboard/${user.role}/profile`, label: "Profile" };
 
   if (user.role === "seller") {
-    // A seller who is not approved yet can only see the status page.
-    if (user.sellerStatus !== "approved") return [overview];
+    const purchases = { href: "/dashboard/seller/purchases", label: "My Purchases" };
+
+    // A seller who is not approved yet can buy, but cannot sell.
+    if (user.sellerStatus !== "approved") return [overview, purchases];
 
     return [
       overview,
       { href: "/dashboard/seller/listings", label: "My Listings" },
       { href: "/dashboard/seller/listings/create", label: "Create Listing" },
+      { href: "/dashboard/seller/sales", label: "My Sales" },
+      purchases,
       profile,
     ];
   }
@@ -28,7 +32,17 @@ export function getDashboardLinks(user: SessionUser): DashboardLink[] {
     ];
   }
 
-  return [overview, { href: "/dashboard/user/become-seller", label: "Become a Seller" }, profile];
+  return [
+    overview,
+    { href: "/dashboard/user/orders", label: "My Orders" },
+    { href: "/dashboard/user/become-seller", label: "Become a Seller" },
+    profile,
+  ];
+}
+
+// The page with the orders this person bought.
+export function getOrdersPath(role: Role) {
+  return role === "seller" ? "/dashboard/seller/purchases" : "/dashboard/user/orders";
 }
 
 // Where the "Sell" buttons on the website lead.

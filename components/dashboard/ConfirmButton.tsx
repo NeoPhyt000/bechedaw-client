@@ -37,7 +37,7 @@ export function ConfirmButton({ label, title, text, onConfirm }: Props) {
           <AlertDialogDescription>{text}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel disabled={isWorking}>Cancel</AlertDialogCancel>
+          <AlertDialogCancel disabled={isWorking}>Go back</AlertDialogCancel>
           <AlertDialogAction variant="destructive" disabled={isWorking} onClick={handleConfirm}>
             {isWorking ? "Please wait..." : label}
           </AlertDialogAction>

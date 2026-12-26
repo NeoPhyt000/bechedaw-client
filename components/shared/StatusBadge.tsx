@@ -3,6 +3,14 @@ const styles = {
   approved: { label: "Approved", color: "bg-emerald-100 text-emerald-900" },
   rejected: { label: "Rejected", color: "bg-red-100 text-red-900" },
   sold: { label: "Sold", color: "bg-slate-200 text-slate-800" },
+  confirmed: { label: "Confirmed", color: "bg-sky-100 text-sky-900" },
+  shipped: { label: "Shipped", color: "bg-violet-100 text-violet-900" },
+  delivered: { label: "Delivered", color: "bg-emerald-100 text-emerald-900" },
+  cancelled: { label: "Cancelled", color: "bg-red-100 text-red-900" },
+  refunded: { label: "Refunded", color: "bg-slate-200 text-slate-800" },
+  unpaid: { label: "Unpaid", color: "bg-amber-100 text-amber-900" },
+  paid: { label: "Paid", color: "bg-emerald-100 text-emerald-900" },
+  failed: { label: "Failed", color: "bg-red-100 text-red-900" },
 };
 
 type Props = { status: keyof typeof styles; label?: string };

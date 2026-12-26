@@ -4,6 +4,7 @@ import { OrderSummary } from "@/components/checkout/OrderSummary";
 import { ActionButton } from "@/components/dashboard/ActionButton";
 import { LinkButton } from "@/components/shared/LinkButton";
 import { serverFetch } from "@/lib/api/server";
+import { getOrdersPath } from "@/lib/dashboard-links";
 import { requireBuyer } from "@/lib/session";
 import type { Order } from "@/lib/types";
 
@@ -32,7 +33,7 @@ type Props = { params: Promise<{ id: string }> };
 // The buyer lands here after the Stripe page. The status comes from our database, not from the URL.
 export default async function PaymentResultPage({ params }: Props) {
   const { id } = await params;
-  await requireBuyer(`/payment/${id}`);
+  const user = await requireBuyer(`/payment/${id}`);
 
   const order: Order = await serverFetch(`/orders/mine/${encodeURIComponent(id)}`);
   const isFinished = order.paymentStatus === "paid" || order.paymentStatus === "refunded";
@@ -64,7 +65,14 @@ export default async function PaymentResultPage({ params }: Props) {
             <LinkButton href={`/checkout/${order.listingId}`}>Back to checkout</LinkButton>
           </>
         )}
-        {isFinished && <LinkButton href="/listings">Browse more listings</LinkButton>}
+        {isFinished && (
+          <>
+            <LinkButton href={`${getOrdersPath(user.role)}/${order._id}`}>View order</LinkButton>
+            <LinkButton href="/listings" variant="outline">
+              Browse more listings
+            </LinkButton>
+          </>
+        )}
       </div>
     </main>
   );

@@ -91,5 +91,9 @@ export type Order = {
   paymentStatus: OrderPaymentStatus;
   shippingAddress: { name: string; phone: string; address: string };
   createdAt: string;
+  history?: { status: OrderStatus; date: string }[];
   listing?: { _id: string; title: string; images: string[] };
+  buyer?: { _id: string; name: string; profileImage?: string | null };
+  seller?: Listing["seller"];
+  payment?: { transactionId: string; method: string; status: "paid" | "refunded" };
 };

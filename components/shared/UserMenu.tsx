@@ -10,9 +10,9 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { authClient } from "@/lib/auth-client";
+import { getOrdersPath } from "@/lib/dashboard-links";
 import type { SessionUser } from "@/lib/types";
 
-// My Orders is added when that page exists.
 export function UserMenu({ user }: { user: SessionUser }) {
   const router = useRouter();
   const isApprovedSeller = user.role === "seller" && user.sellerStatus === "approved";
@@ -44,6 +44,9 @@ export function UserMenu({ user }: { user: SessionUser }) {
         <DropdownMenuItem onClick={() => router.push("/dashboard")}>Dashboard</DropdownMenuItem>
         {isApprovedSeller && (
           <DropdownMenuItem onClick={() => router.push("/dashboard/seller/listings")}>My Listings</DropdownMenuItem>
+        )}
+        {user.role !== "admin" && (
+          <DropdownMenuItem onClick={() => router.push(getOrdersPath(user.role))}>My Orders</DropdownMenuItem>
         )}
         {canEditProfile && (
           <DropdownMenuItem onClick={() => router.push(`/dashboard/${user.role}/profile`)}>

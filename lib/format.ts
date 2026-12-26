@@ -21,3 +21,15 @@ export function formatDate(date: string) {
     timeZone: "Asia/Dhaka",
   });
 }
+
+// Example: "26 Dec 2026, 14:30"
+export function formatDateTime(date: string) {
+  return new Date(date).toLocaleString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: "Asia/Dhaka",
+  });
+}
