@@ -1,7 +1,7 @@
 import Image from "next/image";
-import { DeleteListingButton } from "@/components/dashboard/DeleteListingButton";
-import { ListingStatusBadge } from "@/components/dashboard/ListingStatusBadge";
+import { ActionButton } from "@/components/dashboard/ActionButton";
 import { LinkButton } from "@/components/shared/LinkButton";
+import { ListingStatusBadge } from "@/components/shared/StatusBadge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatDate, formatPrice } from "@/lib/format";
 import type { Listing } from "@/lib/types";
@@ -49,7 +49,16 @@ export function SellerListingsTable({ listings }: { listings: Listing[] }) {
                       Edit
                     </LinkButton>
                   )}
-                  <DeleteListingButton listingId={listing._id} title={listing.title} />
+                  <ActionButton
+                    label="Delete"
+                    path={`/listings/${listing._id}`}
+                    method="DELETE"
+                    successText="Listing deleted"
+                    confirm={{
+                      title: "Delete this listing?",
+                      text: `"${listing.title}" will be removed from the marketplace. Old orders are not affected.`,
+                    }}
+                  />
                 </div>
               </TableCell>
             </TableRow>

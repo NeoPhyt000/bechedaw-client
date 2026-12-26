@@ -14,6 +14,14 @@ export function getDashboardLinks(user: SessionUser): DashboardLink[] {
     ];
   }
 
+  if (user.role === "admin") {
+    return [
+      overview,
+      { href: "/dashboard/admin/sellers", label: "Sellers" },
+      { href: "/dashboard/admin/listings", label: "Listings" },
+    ];
+  }
+
   return [overview];
 }
 

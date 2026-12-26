@@ -7,6 +7,13 @@ async function getToken() {
   return data.token as string;
 }
 
+// Downloads a private file and returns a temporary link to show it.
+export async function fetchPrivateFile(path: string) {
+  const response = await fetch(`/api/v1${path}`, { headers: { Authorization: `Bearer ${await getToken()}` } });
+  if (!response.ok) throw new Error("Could not open the document.");
+  return URL.createObjectURL(await response.blob());
+}
+
 // Calls a protected API from the browser. Example: await apiFetch("/users/me")
 export async function apiFetch(path: string, options: RequestInit = {}) {
   const headers = new Headers(options.headers);

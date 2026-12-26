@@ -1,12 +1,9 @@
 import { LinkButton } from "@/components/shared/LinkButton";
-import { getListingUrl, type ListingFilters } from "@/lib/listing-url";
 
-type Props = { filters: ListingFilters; page: number; totalPages: number };
+type Props = { page: number; totalPages: number; getPageUrl: (page: number) => string };
 
-export function Pagination({ filters, page, totalPages }: Props) {
+export function Pagination({ page, totalPages, getPageUrl }: Props) {
   if (totalPages <= 1) return null;
-
-  const getPageUrl = (number: number) => getListingUrl({ ...filters, page: String(number) });
 
   // Show at most 5 page numbers, with the current page near the middle.
   const firstNumber = Math.max(1, Math.min(page - 2, totalPages - 4));

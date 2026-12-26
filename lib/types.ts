@@ -35,6 +35,30 @@ export type ListingPage = {
   pagination: { page: number; limit: number; total: number; totalPages: number };
 };
 
+// A seller account, as the admin sees it.
+export type Seller = {
+  _id: string;
+  name: string;
+  email: string;
+  profileImage?: string | null;
+  businessName?: string | null;
+  sellerStatus: SellerStatus;
+  isBanned: boolean;
+  totalListings: number;
+  createdAt: string;
+};
+
+export type SellerApplication = {
+  _id: string;
+  userId: string;
+  businessName: string;
+  businessDescription: string;
+  hasDocument: boolean;
+  status: SellerStatus;
+  createdAt: string;
+  user?: { name: string; email: string; profileImage?: string | null; role: Role };
+};
+
 export type SessionUser = {
   id: string;
   name: string;
