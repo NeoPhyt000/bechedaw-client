@@ -7,12 +7,13 @@ import { Section } from "@/components/home/Section";
 import { SellBanner } from "@/components/home/SellBanner";
 import { WhyChoose } from "@/components/home/WhyChoose";
 import { ListingGridSkeleton } from "@/components/listings/ListingGrid";
+import { getSellLink } from "@/lib/dashboard-links";
 import { getUser } from "@/lib/session";
 
 // Customer testimonials are added here once buyers can leave reviews.
 export default async function HomePage() {
   const user = await getUser();
-  const sellLink = user ? "/dashboard" : "/register";
+  const sellLink = getSellLink(user);
 
   return (
     <main>

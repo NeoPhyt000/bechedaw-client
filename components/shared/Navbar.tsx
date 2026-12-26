@@ -5,6 +5,7 @@ import { MobileMenu } from "@/components/shared/MobileMenu";
 import { NavLinks } from "@/components/shared/NavLinks";
 import { SearchBar } from "@/components/shared/SearchBar";
 import { UserMenu } from "@/components/shared/UserMenu";
+import { getSellLink } from "@/lib/dashboard-links";
 import { getUser } from "@/lib/session";
 
 export async function Navbar() {
@@ -35,7 +36,7 @@ export async function Navbar() {
               </div>
             )}
             {user?.role !== "admin" && (
-              <LinkButton href={user ? "/dashboard" : "/register"} variant="accent">
+              <LinkButton href={getSellLink(user)} variant="accent">
                 <PlusIcon /> Sell
               </LinkButton>
             )}

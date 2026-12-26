@@ -12,7 +12,7 @@ import {
 import { authClient } from "@/lib/auth-client";
 import type { SessionUser } from "@/lib/types";
 
-// More links (My Orders, My Listings, Profile) are added when those pages exist.
+// More links (My Orders, Profile) are added when those pages exist.
 export function UserMenu({ user }: { user: SessionUser }) {
   const router = useRouter();
 
@@ -40,6 +40,9 @@ export function UserMenu({ user }: { user: SessionUser }) {
           <p className="truncate text-muted-foreground">{user.email}</p>
         </div>
         <DropdownMenuItem onClick={() => router.push("/dashboard")}>Dashboard</DropdownMenuItem>
+        {user.role === "seller" && user.sellerStatus === "approved" && (
+          <DropdownMenuItem onClick={() => router.push("/dashboard/seller/listings")}>My Listings</DropdownMenuItem>
+        )}
         <DropdownMenuItem onClick={handleLogout}>Log out</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

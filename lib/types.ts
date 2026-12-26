@@ -18,6 +18,7 @@ export type Listing = {
   description: string;
   images: string[];
   price: number;
+  categoryId: string;
   condition: Condition;
   location: string;
   status: ListingStatus;
