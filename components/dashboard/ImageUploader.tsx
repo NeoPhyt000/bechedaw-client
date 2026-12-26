@@ -6,24 +6,24 @@ import { useState, type ChangeEvent } from "react";
 import { toast } from "sonner";
 import { apiFetch } from "@/lib/api/client";
 
-const MAX_IMAGES = 5;
 const MAX_SIZE = 4 * 1024 * 1024; // 4 MB, the same as on the server
 
 type Props = {
   images: string[];
+  maxImages?: number;
   onChange: (images: string[]) => void;
   onUploading: (isUploading: boolean) => void;
   error?: string;
 };
 
-export function ImageUploader({ images, onChange, onUploading, error }: Props) {
+export function ImageUploader({ images, maxImages = 5, onChange, onUploading, error }: Props) {
   const [isUploading, setIsUploading] = useState(false);
 
   async function handleFiles(event: ChangeEvent<HTMLInputElement>) {
     const files = Array.from(event.target.files ?? []);
     event.target.value = ""; // lets the same file be chosen again
-    if (images.length + files.length > MAX_IMAGES) {
-      toast.error(`You can add up to ${MAX_IMAGES} images`);
+    if (images.length + files.length > maxImages) {
+      toast.error(maxImages === 1 ? "Choose only one image" : `You can add up to ${maxImages} images`);
       return;
     }
 
@@ -52,7 +52,7 @@ export function ImageUploader({ images, onChange, onUploading, error }: Props) {
 
   return (
     <fieldset>
-      <legend className="mb-1.5 text-sm font-medium">Images</legend>
+      <legend className="mb-1.5 text-sm font-medium">{maxImages === 1 ? "Image" : "Images"}</legend>
       <div className="grid grid-cols-3 gap-3 sm:grid-cols-5">
         {images.map((image, index) => (
           <div key={image} className="relative aspect-square overflow-hidden rounded-lg border bg-muted">
@@ -69,25 +69,27 @@ export function ImageUploader({ images, onChange, onUploading, error }: Props) {
           </div>
         ))}
 
-        {images.length < MAX_IMAGES && (
+        {images.length < maxImages && (
           <label className="grid aspect-square cursor-pointer place-items-center rounded-lg border-2 border-dashed text-muted-foreground transition-colors hover:border-primary hover:text-primary has-disabled:cursor-wait has-focus-visible:ring-3 has-focus-visible:ring-ring/50">
             <input
               type="file"
               accept="image/jpeg,image/png,image/webp"
-              multiple
+              multiple={maxImages > 1}
               disabled={isUploading}
               onChange={handleFiles}
               className="sr-only"
             />
             <span className="flex flex-col items-center gap-1 text-xs">
               {isUploading ? <Loader2Icon className="size-6 animate-spin" /> : <ImagePlusIcon className="size-6" />}
-              {isUploading ? "Uploading..." : "Add photos"}
+              {isUploading ? "Uploading..." : maxImages === 1 ? "Add photo" : "Add photos"}
             </span>
           </label>
         )}
       </div>
       <p className="mt-1.5 text-xs text-muted-foreground">
-        Up to {MAX_IMAGES} photos, JPG, PNG or WEBP, 4 MB each. The first one is shown on the card.
+        {maxImages === 1
+          ? "JPG, PNG or WEBP, up to 4 MB."
+          : `Up to ${maxImages} photos, JPG, PNG or WEBP, 4 MB each. The first one is shown on the card.`}
       </p>
       {error && <p className="mt-1 text-sm text-destructive">{error}</p>}
     </fieldset>
