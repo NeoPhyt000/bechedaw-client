@@ -1,5 +1,9 @@
+import type { Metadata } from "next";
 import { PageTitle } from "@/components/dashboard/PageTitle";
+import { SellerOverview } from "@/components/dashboard/SellerOverview";
 import { requireRole } from "@/lib/session";
+
+export const metadata: Metadata = { title: "Seller Dashboard | Bechedaw.com" };
 
 export default async function SellerDashboardPage() {
   const user = await requireRole("seller");
@@ -18,5 +22,10 @@ export default async function SellerDashboardPage() {
     );
   }
 
-  return <PageTitle title="Seller dashboard" text={`Welcome, ${user.name}.`} />;
+  return (
+    <>
+      <PageTitle title="Seller dashboard" text={`Welcome, ${user.name}.`} />
+      <SellerOverview />
+    </>
+  );
 }
