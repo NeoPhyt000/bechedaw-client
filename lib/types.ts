@@ -180,3 +180,8 @@ export type AdminStats = {
   popularCategories: { name: string; total: number }[];
   topSellers: { _id: string; name: string; listings: number; orders: number; revenue: number }[];
 };
+
+// ---------- Bechedaw Assistant ----------
+
+export type ChatMessage = { role: "user" | "assistant"; text: string; listings: Listing[] };
+export type AssistantAnswer = { reply: string; listings: Listing[] };
