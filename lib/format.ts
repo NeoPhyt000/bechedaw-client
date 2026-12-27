@@ -33,3 +33,10 @@ export function formatDateTime(date: string) {
     timeZone: "Asia/Dhaka",
   });
 }
+
+// "2026-12" becomes "December 2026", or "Dec" when short.
+export function formatMonth(month: string, style: "long" | "short" = "long") {
+  const options: Intl.DateTimeFormatOptions =
+    style === "short" ? { month: "short" } : { month: "long", year: "numeric" };
+  return new Date(`${month}-01T00:00:00Z`).toLocaleDateString("en-US", { ...options, timeZone: "UTC" });
+}

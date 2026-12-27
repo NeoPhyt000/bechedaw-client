@@ -143,3 +143,40 @@ export type PaymentPage = {
   totals: { revenue: number; refunded: number };
   pagination: ListingPage["pagination"];
 };
+
+// ---------- Dashboard overviews ----------
+
+export type ListingCounts = { active: number; pending: number; sold: number; rejected: number; total: number };
+
+type MonthlyOrders = { month: string; orders: number; revenue: number }[];
+
+export type BuyerStats = {
+  totalOrders: number;
+  totalSpent: number;
+  wishlistCount: number;
+  recentOrders: Order[];
+  recentReviews: Review[];
+};
+
+export type SellerStats = {
+  listings: ListingCounts;
+  totalOrders: number;
+  totalRevenue: number;
+  pendingShipments: number;
+  monthly: MonthlyOrders;
+  recentOrders: Order[];
+};
+
+export type AdminStats = {
+  totalUsers: number;
+  sellers: { approved: number; pending: number; total: number };
+  listings: ListingCounts;
+  totalOrders: number;
+  totalRevenue: number;
+  pendingApplications: number;
+  monthlyOrders: MonthlyOrders;
+  monthlyListings: { month: string; listings: number }[];
+  monthlyApplications: { month: string; approved: number; rejected: number }[];
+  popularCategories: { name: string; total: number }[];
+  topSellers: { _id: string; name: string; listings: number; orders: number; revenue: number }[];
+};
