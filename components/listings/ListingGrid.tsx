@@ -1,5 +1,6 @@
 import { ListingCard } from "@/components/listings/ListingCard";
 import { Skeleton } from "@/components/ui/skeleton";
+import { getUser } from "@/lib/session";
 import type { Listing } from "@/lib/types";
 
 // The homepage has room for 4 cards in a row. The browse page has 3, because of its filters.
@@ -12,11 +13,13 @@ type Columns = keyof typeof gridStyles;
 
 type Props = { listings: Listing[]; columns?: Columns };
 
-export function ListingGrid({ listings, columns = 4 }: Props) {
+export async function ListingGrid({ listings, columns = 4 }: Props) {
+  const user = await getUser(); // to show which listings are already saved
+
   return (
     <div className={gridStyles[columns]}>
       {listings.map((listing) => (
-        <ListingCard key={listing._id} listing={listing} />
+        <ListingCard key={listing._id} listing={listing} user={user} />
       ))}
     </div>
   );

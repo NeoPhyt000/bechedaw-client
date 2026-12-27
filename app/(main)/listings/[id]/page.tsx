@@ -6,6 +6,7 @@ import { BuyBox } from "@/components/listings/BuyBox";
 import { ImageGallery } from "@/components/listings/ImageGallery";
 import { SellerCard } from "@/components/listings/SellerCard";
 import { ViewCounter } from "@/components/listings/ViewCounter";
+import { WishlistButton } from "@/components/listings/WishlistButton";
 import { SellerReviews } from "@/components/reviews/SellerReviews";
 import { getListing, getSellerReviews } from "@/lib/api/public";
 import { conditionLabels, formatDate, formatPrice } from "@/lib/format";
@@ -73,6 +74,7 @@ export default async function ListingPage({ params }: Props) {
           </dl>
 
           <BuyBox listing={listing} user={user} />
+          <WishlistButton listing={listing} user={user} showLabel />
 
           {listing.seller && (
             <section className="mt-6 border-t pt-5">
