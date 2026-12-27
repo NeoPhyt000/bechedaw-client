@@ -2,6 +2,7 @@ import Link from "next/link";
 import { MobileSidebar } from "@/components/dashboard/MobileSidebar";
 import { SidebarLinks } from "@/components/dashboard/SidebarLinks";
 import { Logo } from "@/components/shared/Logo";
+import { NotificationBell } from "@/components/shared/NotificationBell";
 import { UserMenu } from "@/components/shared/UserMenu";
 import { getDashboardLinks } from "@/lib/dashboard-links";
 import { getUser } from "@/lib/session";
@@ -21,9 +22,11 @@ export default async function DashboardLayout({ children }: Props) {
         <MobileSidebar links={links} />
         <Logo />
         <div className="ml-auto flex items-center gap-4">
-          <Link href="/" className="text-sm text-muted-foreground hover:text-primary hover:underline">
+          <Link href="/" className="hidden text-sm text-muted-foreground hover:text-primary hover:underline sm:block">
             View website
           </Link>
+          {/* The admin gets no notifications: everything to review is on the overview page. */}
+          {user.role !== "admin" && <NotificationBell userId={user.id} />}
           <UserMenu user={user} />
         </div>
       </header>

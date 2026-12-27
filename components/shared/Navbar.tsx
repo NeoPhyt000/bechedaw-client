@@ -3,6 +3,7 @@ import { LinkButton } from "@/components/shared/LinkButton";
 import { Logo } from "@/components/shared/Logo";
 import { MobileMenu } from "@/components/shared/MobileMenu";
 import { NavLinks } from "@/components/shared/NavLinks";
+import { NotificationBell } from "@/components/shared/NotificationBell";
 import { SearchBar } from "@/components/shared/SearchBar";
 import { UserMenu } from "@/components/shared/UserMenu";
 import { getSellLink } from "@/lib/dashboard-links";
@@ -40,6 +41,7 @@ export async function Navbar() {
                 <PlusIcon /> Sell
               </LinkButton>
             )}
+            {user && user.role !== "admin" && <NotificationBell userId={user.id} />}
             {user && <UserMenu user={user} />}
           </div>
         </div>
