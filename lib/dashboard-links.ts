@@ -9,9 +9,10 @@ export function getDashboardLinks(user: SessionUser): DashboardLink[] {
 
   if (user.role === "seller") {
     const purchases = { href: "/dashboard/seller/purchases", label: "My Purchases" };
+    const wishlist = { href: "/dashboard/seller/wishlist", label: "Wishlist" };
 
     // A seller who is not approved yet can buy, but cannot sell.
-    if (user.sellerStatus !== "approved") return [overview, purchases];
+    if (user.sellerStatus !== "approved") return [overview, purchases, wishlist];
 
     return [
       overview,
@@ -19,6 +20,7 @@ export function getDashboardLinks(user: SessionUser): DashboardLink[] {
       { href: "/dashboard/seller/listings/create", label: "Create Listing" },
       { href: "/dashboard/seller/sales", label: "My Sales" },
       purchases,
+      wishlist,
       profile,
     ];
   }
@@ -40,6 +42,7 @@ export function getDashboardLinks(user: SessionUser): DashboardLink[] {
   return [
     overview,
     { href: "/dashboard/user/orders", label: "My Orders" },
+    { href: "/dashboard/user/wishlist", label: "Wishlist" },
     { href: "/dashboard/user/reviews", label: "My Reviews" },
     { href: "/dashboard/user/become-seller", label: "Become a Seller" },
     profile,
