@@ -3,6 +3,7 @@ import { ActionButton } from "@/components/dashboard/ActionButton";
 import { PageTitle } from "@/components/dashboard/PageTitle";
 import { OrderInfo } from "@/components/orders/OrderInfo";
 import { RefundDialog } from "@/components/orders/RefundDialog";
+import { ReceiptButton } from "@/components/receipt/ReceiptButton";
 import { OrderReview } from "@/components/reviews/OrderReview";
 import { InfoBox } from "@/components/shared/InfoBox";
 import { LinkButton } from "@/components/shared/LinkButton";
@@ -42,6 +43,7 @@ export async function BuyerOrderDetails({ id }: { id: string }) {
             />
           )}
           {order.status === "delivered" && !order.review && <LinkButton href="#review">Leave a Review</LinkButton>}
+          {order.paymentStatus === "paid" && <ReceiptButton order={order} />}
           {order.paymentStatus === "paid" && !order.refundRequest && <RefundDialog orderId={order._id} />}
         </div>
       </PageTitle>
