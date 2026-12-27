@@ -185,3 +185,15 @@ export type AdminStats = {
 
 export type ChatMessage = { role: "user" | "assistant"; text: string; listings: Listing[] };
 export type AssistantAnswer = { reply: string; listings: Listing[] };
+
+// ---------- Notifications ----------
+
+export type UserNotification = {
+  _id: string;
+  title: string;
+  message: string;
+  link: string;
+  isRead: boolean;
+  createdAt: string;
+};
+export type NotificationList = { items: UserNotification[]; unreadCount: number };
