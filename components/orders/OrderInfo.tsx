@@ -21,7 +21,11 @@ export function OrderInfo({ order, children }: Props) {
   return (
     <div className="grid items-start gap-6 xl:grid-cols-2">
       <div className="space-y-6">
-        {listing && <OrderSummary title={listing.title} image={listing.images[0]} amount={order.amount} />}
+        {listing && (
+          <OrderSummary
+            items={[{ id: order._id, title: listing.title, image: listing.images[0], amount: order.amount }]}
+          />
+        )}
 
         <InfoBox title="Payment">
           <StatusBadge status={order.paymentStatus} />

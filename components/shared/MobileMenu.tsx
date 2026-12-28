@@ -1,6 +1,6 @@
 "use client";
 
-import { MenuIcon } from "lucide-react";
+import { MenuIcon, PlusIcon } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { LinkButton } from "@/components/shared/LinkButton";
@@ -8,8 +8,10 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { navLinks } from "@/lib/nav-links";
 
+type Props = { isLoggedIn: boolean; sellLink: string | null };
+
 // The hamburger menu on phones.
-export function MobileMenu({ isLoggedIn }: { isLoggedIn: boolean }) {
+export function MobileMenu({ isLoggedIn, sellLink }: Props) {
   const [isOpen, setIsOpen] = useState(false);
   const closeMenu = () => setIsOpen(false);
 
@@ -33,6 +35,11 @@ export function MobileMenu({ isLoggedIn }: { isLoggedIn: boolean }) {
               {link.label}
             </Link>
           ))}
+          {sellLink && (
+            <LinkButton href={sellLink} onClick={closeMenu} variant="accent" className="mx-3 mt-3">
+              <PlusIcon /> Sell
+            </LinkButton>
+          )}
         </nav>
         {!isLoggedIn && (
           <div className="grid grid-cols-2 gap-2 border-t p-4">

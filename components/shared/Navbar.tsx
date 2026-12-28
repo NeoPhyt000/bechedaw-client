@@ -1,4 +1,5 @@
 import { PlusIcon } from "lucide-react";
+import { CartLink } from "@/components/cart/CartLink";
 import { LinkButton } from "@/components/shared/LinkButton";
 import { Logo } from "@/components/shared/Logo";
 import { MobileMenu } from "@/components/shared/MobileMenu";
@@ -17,7 +18,7 @@ export async function Navbar() {
       <div className="mx-auto w-full max-w-6xl px-4">
         <div className="flex h-16 items-center gap-2 md:gap-8">
           <div className="md:hidden">
-            <MobileMenu isLoggedIn={Boolean(user)} />
+            <MobileMenu isLoggedIn={Boolean(user)} sellLink={user?.role === "admin" ? null : getSellLink(user)} />
           </div>
           <Logo />
 
@@ -37,10 +38,12 @@ export async function Navbar() {
               </div>
             )}
             {user?.role !== "admin" && (
-              <LinkButton href={getSellLink(user)} variant="accent">
+              // Phones have no room for this next to the cart, so logged-in users find it in the menu.
+              <LinkButton href={getSellLink(user)} variant="accent" className={user ? "max-sm:hidden" : ""}>
                 <PlusIcon /> Sell
               </LinkButton>
             )}
+            {user && user.role !== "admin" && <CartLink count={user.cart?.length ?? 0} />}
             {user && user.role !== "admin" && <NotificationBell userId={user.id} />}
             {user && <UserMenu user={user} />}
           </div>

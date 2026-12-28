@@ -79,6 +79,7 @@ export type SessionUser = {
   role: Role;
   sellerStatus?: SellerStatus | null;
   wishlist?: string[]; // ids of the saved listings
+  cart?: string[]; // ids of the listings in the cart
 };
 
 export type OrderStatus = "pending" | "confirmed" | "shipped" | "delivered" | "cancelled" | "refunded";

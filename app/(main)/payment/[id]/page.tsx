@@ -16,6 +16,11 @@ const results = {
     title: "Payment successful",
     text: "Your order is confirmed. The seller will send your product to your address.",
   },
+  paidMany: {
+    icon: CircleCheckIcon,
+    title: "Payment successful",
+    text: "Your orders are confirmed. Each seller will send their product to your address.",
+  },
   refunded: {
     icon: Undo2Icon,
     title: "Your money is refunded",
@@ -35,39 +40,68 @@ export default async function PaymentResultPage({ params }: Props) {
   const { id } = await params;
   const user = await requireBuyer(`/payment/${id}`);
 
-  const order: Order = await serverFetch(`/orders/mine/${encodeURIComponent(id)}`);
-  const isFinished = order.paymentStatus === "paid" || order.paymentStatus === "refunded";
-  const result = order.paymentStatus === "failed" ? results.unpaid : results[order.paymentStatus];
+  // A payment from the cart has one order for each product.
+  const orders: Order[] = await serverFetch(`/orders/mine/${encodeURIComponent(id)}/together`);
+  const isCart = orders.length > 1;
+  const paidOrders = orders.filter((order) => order.paymentStatus === "paid");
+  const refundedOrders = orders.filter((order) => order.paymentStatus === "refunded");
+  const isFinished = paidOrders.length + refundedOrders.length === orders.length;
+
+  let result = results.unpaid;
+  if (isFinished && paidOrders.length === 0) result = results.refunded;
+  else if (isFinished) result = paidOrders.length > 1 ? results.paidMany : results.paid;
   const Icon = result.icon;
+
+  // When only some products were refunded, the summary shows the ones that were really bought.
+  const shownOrders = isFinished && paidOrders.length > 0 ? paidOrders : orders;
 
   return (
     <main className="mx-auto w-full max-w-lg flex-1 px-4 py-12 text-center">
       <Icon className="mx-auto size-14 text-primary" />
       <h1 className="mt-4 text-2xl font-bold">{result.title}</h1>
       <p className="mt-2 text-muted-foreground">{result.text}</p>
-      <p className="my-6 text-sm wrap-anywhere">
-        Order ID: <span className="font-medium">{order._id}</span>
-      </p>
-
-      {order.listing && (
-        <OrderSummary title={order.listing.title} image={order.listing.images[0]} amount={order.amount} />
+      {!isCart && (
+        <p className="mt-6 text-sm wrap-anywhere">
+          Order ID: <span className="font-medium">{id}</span>
+        </p>
       )}
+      {isFinished && paidOrders.length > 0 && refundedOrders.length > 0 && (
+        <p className="mt-6 rounded-lg bg-muted px-4 py-3 text-sm wrap-anywhere">
+          Not available any more, so the money is refunded:{" "}
+          <span className="font-medium">{refundedOrders.map((order) => order.listing?.title).join(", ")}</span>
+        </p>
+      )}
+
+      <div className="mt-6">
+        <OrderSummary
+          items={shownOrders.map((order) => ({
+            id: order._id,
+            title: order.listing?.title ?? "Product",
+            image: order.listing?.images[0] ?? "",
+            amount: order.amount,
+          }))}
+        />
+      </div>
 
       <div className="mt-6 flex flex-wrap justify-center gap-3">
         {!isFinished && (
           <>
             <ActionButton
               label="Check again"
-              path={`/payments/orders/${order._id}/check`}
+              path={`/payments/orders/${id}/check`}
               method="POST"
               successText="Payment status updated"
             />
-            <LinkButton href={`/checkout/${order.listingId}`}>Back to checkout</LinkButton>
+            <LinkButton href={isCart ? "/cart" : `/checkout/${orders[0].listingId}`}>
+              {isCart ? "Back to cart" : "Back to checkout"}
+            </LinkButton>
           </>
         )}
         {isFinished && (
           <>
-            <LinkButton href={`${getOrdersPath(user.role)}/${order._id}`}>View order</LinkButton>
+            <LinkButton href={isCart ? getOrdersPath(user.role) : `${getOrdersPath(user.role)}/${id}`}>
+              {isCart ? "View orders" : "View order"}
+            </LinkButton>
             <LinkButton href="/listings" variant="outline">
               Browse more listings
             </LinkButton>

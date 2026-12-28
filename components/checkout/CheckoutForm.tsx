@@ -10,10 +10,10 @@ import { Button } from "@/components/ui/button";
 import { apiFetch } from "@/lib/api/client";
 import { shippingSchema, type ShippingValues } from "@/lib/validations/checkout";
 
-type Props = { listingId: string; defaultValues: ShippingValues };
+type Props = { listingIds: string[]; defaultValues: ShippingValues };
 
 // Saves the delivery details, then sends the buyer to the Stripe payment page.
-export function CheckoutForm({ listingId, defaultValues }: Props) {
+export function CheckoutForm({ listingIds, defaultValues }: Props) {
   const [isLeaving, setIsLeaving] = useState(false);
   const { register, handleSubmit, formState } = useForm<ShippingValues>({
     resolver: zodResolver(shippingSchema),
@@ -33,7 +33,7 @@ export function CheckoutForm({ listingId, defaultValues }: Props) {
       // We send no price. The server reads it from the database.
       const { url } = await apiFetch("/payments/checkout", {
         method: "POST",
-        body: JSON.stringify({ listingId, shippingAddress }),
+        body: JSON.stringify({ listingIds, shippingAddress }),
       });
       setIsLeaving(true);
       window.location.assign(url);

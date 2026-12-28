@@ -15,7 +15,7 @@ const questions = [
   },
   {
     question: "How do I pay for a product?",
-    answer: "Open the product, click Buy Now and pay by card through Stripe.",
+    answer: "Open the product, click Buy Now and pay by card through Stripe. To buy several products with one payment, add them to your cart.",
   },
   {
     question: "Who can leave a review?",
