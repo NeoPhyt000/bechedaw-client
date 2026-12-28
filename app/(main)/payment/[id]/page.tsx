@@ -2,6 +2,7 @@ import { CircleCheckIcon, ClockIcon, Undo2Icon } from "lucide-react";
 import type { Metadata } from "next";
 import { OrderSummary } from "@/components/checkout/OrderSummary";
 import { ActionButton } from "@/components/dashboard/ActionButton";
+import { ReceiptButton } from "@/components/receipt/ReceiptButton";
 import { LinkButton } from "@/components/shared/LinkButton";
 import { serverFetch } from "@/lib/api/server";
 import { getOrdersPath } from "@/lib/dashboard-links";
@@ -102,6 +103,7 @@ export default async function PaymentResultPage({ params }: Props) {
             <LinkButton href={isCart ? getOrdersPath(user.role) : `${getOrdersPath(user.role)}/${id}`}>
               {isCart ? "View orders" : "View order"}
             </LinkButton>
+            {paidOrders.length > 0 && <ReceiptButton orders={paidOrders} />}
             <LinkButton href="/listings" variant="outline">
               Browse more listings
             </LinkButton>

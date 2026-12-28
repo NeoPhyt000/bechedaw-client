@@ -17,6 +17,11 @@ export async function BuyerOrderDetails({ id }: { id: string }) {
   const order: Order | null = await serverFetch(`/orders/mine/${id}`, { allowNotFound: true });
   if (!order) notFound();
 
+  // The other products from the same cart payment, for one receipt with all of them.
+  const isPaid = order.paymentStatus === "paid";
+  const together: Order[] = isPaid ? await serverFetch(`/orders/mine/${id}/together`) : [];
+  const paidTogether = together.filter((item) => item.paymentStatus === "paid");
+
   return (
     <>
       <PageTitle title="Order details" text={`Order ID: ${order._id}`}>
@@ -43,8 +48,11 @@ export async function BuyerOrderDetails({ id }: { id: string }) {
             />
           )}
           {order.status === "delivered" && !order.review && <LinkButton href="#review">Leave a Review</LinkButton>}
-          {order.paymentStatus === "paid" && <ReceiptButton order={order} />}
-          {order.paymentStatus === "paid" && !order.refundRequest && <RefundDialog orderId={order._id} />}
+          {isPaid && <ReceiptButton orders={[order]} />}
+          {paidTogether.length > 1 && (
+            <ReceiptButton orders={paidTogether} label={`Receipt for all ${paidTogether.length} products`} />
+          )}
+          {isPaid && !order.refundRequest && <RefundDialog orderId={order._id} />}
         </div>
       </PageTitle>
 

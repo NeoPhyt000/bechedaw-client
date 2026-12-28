@@ -22,7 +22,8 @@ const styles = StyleSheet.create({
   column: { flex: 1 },
   label: { fontSize: 9, color: "#55655f" },
   bold: { fontWeight: "bold" },
-  item: { marginTop: 32, paddingVertical: 12, borderTopWidth: 1, borderBottomWidth: 1, borderColor: "#d5dfdb" },
+  items: { marginTop: 32, borderTopWidth: 1, borderColor: "#d5dfdb" },
+  item: { paddingVertical: 12, borderBottomWidth: 1, borderColor: "#d5dfdb" },
   total: { marginTop: 12, fontSize: 14, fontWeight: "bold" },
   note: { marginTop: 40, fontSize: 9, color: "#55655f" },
 });
@@ -36,14 +37,17 @@ function Detail({ label, value }: { label: string; value: string }) {
   );
 }
 
-// One PDF page with the details of a paid order.
-export function ReceiptDocument({ order }: { order: Order }) {
-  const { shippingAddress, seller } = order;
+// One receipt for one or more paid orders. Orders from the cart are paid together, so they can share a receipt.
+export function ReceiptDocument({ orders }: { orders: Order[] }) {
+  // Orders from one payment have the same buyer, address and date.
+  const [firstOrder] = orders;
+  const { shippingAddress } = firstOrder;
   // An order becomes "confirmed" at the moment it is paid.
-  const paidAt = order.history?.find((step) => step.status === "confirmed")?.date ?? order.createdAt;
+  const paidAt = firstOrder.history?.find((step) => step.status === "confirmed")?.date ?? firstOrder.createdAt;
+  const total = orders.reduce((sum, order) => sum + order.amount, 0);
 
   return (
-    <Document title={`Bechedaw receipt ${order._id}`}>
+    <Document title="Bechedaw receipt">
       <Page size="A4" style={styles.page}>
         <View style={styles.row}>
           <Text style={styles.logo}>Bechedaw</Text>
@@ -51,29 +55,33 @@ export function ReceiptDocument({ order }: { order: Order }) {
         </View>
 
         <View style={[styles.section, styles.row]}>
-          <Detail label="Order ID" value={order._id} />
-          <Detail label="Payment date" value={formatDate(paidAt)} />
-        </View>
-        <View style={[styles.section, styles.row]}>
           <Detail
             label="Buyer"
             value={`${shippingAddress.name}\n${shippingAddress.phone}\n${shippingAddress.address}`}
           />
-          <Detail label="Seller" value={seller?.businessName || seller?.name || "Bechedaw seller"} />
+          <Detail label="Payment date" value={formatDate(paidAt)} />
         </View>
 
-        <View style={[styles.item, styles.row]}>
-          <Text style={styles.column}>{order.listing?.title ?? "Product"}</Text>
-          <Text>{formatPrice(order.amount)}</Text>
+        <View style={styles.items}>
+          {orders.map((order) => (
+            // wrap={false} never cuts one product into two pages.
+            <View key={order._id} style={[styles.item, styles.row]} wrap={false}>
+              <View style={styles.column}>
+                <Text style={styles.bold}>{order.listing?.title ?? "Product"}</Text>
+                <Text>Sold by {order.seller?.businessName || order.seller?.name || "Bechedaw seller"}</Text>
+                <Text style={styles.label}>Order ID: {order._id}</Text>
+                <Text style={styles.label}>Transaction ID: {order.payment?.transactionId ?? "not available"}</Text>
+              </View>
+              <Text>{formatPrice(order.amount)}</Text>
+            </View>
+          ))}
         </View>
         <View style={[styles.total, styles.row]}>
           <Text>Total paid</Text>
-          <Text>{formatPrice(order.amount)}</Text>
+          <Text>{formatPrice(total)}</Text>
         </View>
 
-        <Text style={styles.note}>
-          Paid online with Stripe. Transaction ID: {order.payment?.transactionId ?? "not available"}
-        </Text>
+        <Text style={styles.note}>Paid online with Stripe. Refunded products are not on this receipt.</Text>
       </Page>
     </Document>
   );

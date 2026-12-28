@@ -6,8 +6,10 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import type { Order } from "@/lib/types";
 
-// Makes the PDF in the browser and downloads it.
-export function ReceiptButton({ order }: { order: Order }) {
+type Props = { orders: Order[]; label?: string };
+
+// Makes one PDF for the given paid orders in the browser and downloads it.
+export function ReceiptButton({ orders, label = "Download receipt" }: Props) {
   const [isWorking, setIsWorking] = useState(false);
 
   async function handleClick() {
@@ -18,11 +20,11 @@ export function ReceiptButton({ order }: { order: Order }) {
         import("@react-pdf/renderer"),
         import("@/components/receipt/ReceiptDocument"),
       ]);
-      const url = URL.createObjectURL(await pdf(<ReceiptDocument order={order} />).toBlob());
+      const url = URL.createObjectURL(await pdf(<ReceiptDocument orders={orders} />).toBlob());
 
       const link = document.createElement("a");
       link.href = url;
-      link.download = `bechedaw-receipt-${order._id}.pdf`;
+      link.download = `bechedaw-receipt-${orders.length > 1 ? "payment-" : ""}${orders[0]._id}.pdf`;
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 10_000); // free the memory after the download started
     } catch {
@@ -33,7 +35,7 @@ export function ReceiptButton({ order }: { order: Order }) {
 
   return (
     <Button size="lg" variant="outline" disabled={isWorking} onClick={handleClick}>
-      <DownloadIcon /> {isWorking ? "Preparing..." : "Download receipt"}
+      <DownloadIcon /> {isWorking ? "Preparing..." : label}
     </Button>
   );
 }

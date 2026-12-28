@@ -8,7 +8,7 @@ export function ReviewCard({ review }: { review: Review }) {
   const name = review.reviewer?.name ?? "Bechedaw buyer";
 
   return (
-    <article className="flex h-full flex-col gap-4 rounded-xl border bg-card p-5">
+    <article className="flex h-full min-w-0 flex-col gap-4 rounded-xl border bg-card p-5">
       <Stars rating={review.rating} />
       <p className="flex-1 leading-relaxed wrap-anywhere whitespace-pre-line">{review.comment}</p>
       <div className="flex items-center gap-3">

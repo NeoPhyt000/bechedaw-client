@@ -15,7 +15,7 @@ People often sell used things in social media groups, where buyers cannot check 
 | --- | --- | --- |
 | User (buyer) | buyer@bechedaw.com | Buyer123 |
 | Seller | seller@bechedaw.com | Seller123 |
-| Admin | admin@bechedaw.com | Given in the submission form, because this repository is public |
+| Admin | admin@bechedaw.com | Admin@bechedaw123 |
 
 Payments use Stripe test mode. Pay with card `4242 4242 4242 4242`, any future date and any CVC. No real money is charged.
 
@@ -29,7 +29,7 @@ Payments use Stripe test mode. Pay with card `4242 4242 4242 4242`, any future d
 **Buyers**
 - Buy one product with Buy Now, or pay for many products at once from the cart
 - Follow each order from confirmed to delivered, and ask for a refund
-- Download a PDF receipt, save products to a wishlist and review sellers
+- Download a PDF receipt for one order or for the whole cart payment, save products to a wishlist and review sellers
 - Get a notification when a payment is successful or a saved product gets cheaper
 - Apply to become a seller
 
